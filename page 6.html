@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un petit message pour toi ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff0f2, #fce1e8, #f9d5df);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+    color: #783b4b;
+}
+
+html {
+            scroll-behavior: smooth;
+        }
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e88a9f;
+    opacity: 0.6;
+    animation: float 9s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.7; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 38px 27px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(174, 77, 105, 0.15);
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.envelope {
+    font-size: 55px;
+    margin-bottom: 18px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+.small-title {
+    color: #d77991;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 31px;
+    color: #a83f5c;
+    margin-bottom: 20px;
+}
+
+.message {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #805563;
+    margin-bottom: 25px;
+}
+
+.message strong {
+    color: #b34d6a;
+}
+
+.separator {
+    width: 50px;
+    height: 2px;
+    background: #edafbd;
+    margin: 0 auto 25px;
+}
+
+.question {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #a83f5c;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    min-height: 55px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+a {
+     border: none;
+    border-radius: 30px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.yes {
+    background: #d85c7b;
+    color: white;
+    box-shadow: 0 5px 15px #eab1bf;
+}
+
+.yes:hover {
+    background: #b94364;
+    transform: scale(1.08);
+}
+
+.no {
+    background: #f4e3e8;
+    color: #a65c70;
+    position: relative;
+}
+
+.footer {
+    font-size: 11px;
+    color: #c18b99;
+    margin-top: 30px;
+}
+
+@media(max-width: 400px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .question {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="envelope">💌</div>
+
+
+    <h1>Dans ce cas...</h1>
+
+    <div class="message">
+       OK...Mais si tu changes d'avis je suis toujours disponible...
+    </div>
+    <br>
+     Tu peux toujours m'écrire aussi ça fait du bien.
+
+    <p class="footer">
+        Fait avec un petit peu d'amour ❤️
+    </p>
+
+</div>
+
+<script>
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "♥" : "♡";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 12000);
+}
+
+setInterval(createHeart, 500);
+
+const noButton = document.getElementById("noButton");
+
+function moveButton() {
+    const maxX = window.innerWidth - noButton.offsetWidth - 20;
+    const maxY = window.innerHeight - noButton.offsetHeight - 20;
+
+    noButton.style.position = "fixed";
+    noButton.style.left = Math.max(10, Math.random() * maxX) + "px";
+    noButton.style.top = Math.max(10, Math.random() * maxY) + "px";
+    noButton.style.zIndex = "10";
+}
+
+noButton.addEventListener("mouseenter", moveButton);
+
+noButton.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveButton();
+});
+
+function goToNextPage() {
+    window.location.href = "page2.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repartir sur de bonnes bases 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px 15px;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fff0f3, #f8dce6, #fce8e9);
+    color: #754455;
+}
+
+html {
+            scroll-behavior: smooth;
+        }
+
+.container {
+    max-width: 520px;
+    margin: 20px auto;
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(160,70,100,0.13);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heart {
+    font-size: 48px;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% {transform: scale(1.15);}
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #d17d97;
+    margin: 15px 0;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    color: #a74464;
+    font-size: 29px;
+    line-height: 1.3;
+}
+
+.intro {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 18px;
+    color: #89616e;
+}
+
+.section {
+    margin-top: 25px;
+}
+
+.section h2 {
+    font-size: 16px;
+    color: #aa4968;
+    margin-bottom: 12px;
+}
+
+.section p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+textarea, input {
+    width: 100%;
+    border: 1px solid #efd1db;
+    background: #fff8fa;
+    padding: 14px;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    color: #754455;
+    transition: 0.3s;
+}
+
+textarea:focus, input:focus {
+    border-color: #d77996;
+    box-shadow: 0 0 0 3px #fbe3ea;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+input {
+    height: 48px;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.option {
+    padding: 15px;
+    border: 1px solid #efd1db;
+    border-radius: 14px;
+    background: #fff8fa;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.option:has(input:checked) {
+    border-color: #d77996;
+    background: #fdebf0;
+}
+
+.option input {
+    width: 17px;
+    height: 17px;
+    accent-color: #c65375;
+    flex-shrink: 0;
+}
+
+.send {
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    background: #d45c7c;
+    color: white;
+    padding: 16px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 28px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px #efc1ce;
+    transition: 0.3s;
+}
+
+.send:hover {
+    background: #b84768;
+    transform: translateY(-3px);
+}
+
+.send:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #c18b99;
+    margin-top: 25px;
+}
+
+#status {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 18px;
+    color: #a74464;
+}
+
+@media(max-width: 400px) {
+    .container {
+        padding: 28px 19px;
+    }
+    h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="heart">💗</div>
+
+        <p class="subtitle">Une petite conversation</p>
+
+        <h1>J'aimerais qu'on reparte sur de bonnes bases...</h1>
+
+        <p class="intro">
+            Je sais qu'on n'est pas toujours d'accord
+            et qu'on peut parfois se blesser sans le vouloir.
+
+            <br><br>
+
+            Mais je pense qu'une belle relation,
+            c'est aussi deux personnes qui apprennent
+            à se comprendre et à faire des efforts.
+            
+            <br><br>
+
+            Alors j'aimerais connaître ton avis.
+            Et surtout, j'aimerais savoir ce que tu ressens.
+        </p>
+    </div>
+
+    <form id="responseForm">
+
+        <div class="section">
+            <h2>💬 01. À propos de nous</h2>
+
+            <p>
+                Qu'est-ce que tu aimerais que j'améliore
+                dans notre relation ?
+                Tu peux me dire franchement ce que tu penses.
+            </p>
+
+            <textarea
+                id="improve"
+                maxlength="1000"
+                placeholder="Je pense que tu pourrais..."
+            ></textarea>
+        </div>
+
+        <div class="section">
+            <h2>🎧 02. Un peu de musique</h2>
+
+            <p>
+                J'aimerais aussi découvrir davantage
+                ton univers musical.
+                Quelle musique ou quel artiste aimerais-tu
+                me faire découvrir ?
+            </p>
+
+            <input
+                type="text"
+                id="music"
+                maxlength="150"
+                placeholder="Un artiste, une chanson..."
+            >
+        </div>
+
+        <div class="section">
+            <h2>💌 03. Quelque chose à me dire ?</h2>
+
+            <p>
+                Si tu as autre chose sur le cœur,
+                je suis prête à t'écouter.
+            </p>
+
+            <textarea
+                id="message"
+                maxlength="1000"
+                placeholder="Je voudrais te dire que..."
+            ></textarea>
+        </div>
+
+        <div class="section">
+            <h2>❤️ 04. Et maintenant ?</h2>
+
+            <p>
+                Est-ce qu'on essaie de repartir
+                sur de meilleures bases ?
+            </p>
+
+            <div class="options">
+
+                <label class="option">
+                    <input type="radio" name="choice" value="oui" required>
+                    Oui, j'aimerais qu'on essaie ❤️
+                </label>
+
+
+                <label class="option">
+                    <input type="radio" name="choice" value="non">
+                    Non, je préfère ne pas reprendre.
+                </label>
+
+            </div>
+        </div>
+
+        <button class="send" type="submit" id="sendButton">
+            Envoyer mes réponses 💗
+        </button>
+
+        <p id="status"></p>
+
+    </form>
+
+    <div class="footer">
+        Merci d'avoir pris le temps de me répondre. ❤️
+    </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+import {
+    getAuth,
+    signInAnonymously
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBvNe_ZXN6ZW4qYfMeydxH5gAlVMQ-ljzM",
+    authDomain: "yasminr-b6f9f.firebaseapp.com",
+    projectId: "yasminr-b6f9f",
+    storageBucket: "yasminr-b6f9f.firebasestorage.app",
+    messagingSenderId: "462427536184",
+    appId: "1:462427536184:web:44804a71fbe54e02471fcd",
+    measurementId: "G-3KPDJ3E15J"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const form = document.getElementById("responseForm");
+const status = document.getElementById("status");
+const sendButton = document.getElementById("sendButton");
+
+let currentUser = null;
+
+try {
+    const credential = await signInAnonymously(auth);
+    currentUser = credential.user;
+} catch (error) {
+    console.error(error);
+    status.textContent =
+        "Impossible de se connecter. Réessaie dans un instant.";
+}
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!currentUser) {
+        status.textContent = "Connexion indisponible. Réessaie.";
+        return;
+    }
+
+    const choice = document.querySelector(
+        'input[name="choice"]:checked'
+    );
+
+    if (!choice) return;
+
+    const responses = {
+        improve: document.getElementById("improve").value.trim(),
+        music: document.getElementById("music").value.trim(),
+        message: document.getElementById("message").value.trim(),
+        choice: choice.value,
+        createdAt: serverTimestamp()
+    };
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Envoi en cours...";
+
+    try {
+
+        await addDoc(
+            collection(db, "reconciliationResponses"),
+            {
+                ...responses,
+                anonymousUserId: currentUser.uid
+            }
+        );
+
+        form.style.display = "none";
+
+       if (responses.choice === "oui") {
+    window.location.href = "page 3.html";
+} else {
+    form.style.display = "none";
+
+    if (responses.choice === "temps") {
+        status.textContent =
+            "Merci pour ta sincérité. Je respecterai ton temps. 💗";
+    } else {
+    window.location.href = "page 4.html";
+    }
+}
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.textContent =
+            "Une erreur est survenue. Vérifie ta connexion et réessaie.";
+
+        sendButton.disabled = false;
+        sendButton.textContent = "Envoyer mes réponses 💗";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
